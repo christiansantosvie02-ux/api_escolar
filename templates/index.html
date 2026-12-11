@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Página usando API</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+   <header class="topo">
+  <div class="container">
+    <p class="marca">Sistema Escola</p>
+    <p class="subtitulo">Cadastro e Consulta de Alunos pela API</p>
+  </div>
+</header>
+
+    <main class="container">
+        <h1>Alunos da Escola</h1>
+        <p>Consulte os alunos ou faça um novo cadastro</p>
+        <section class="painel" aria-labelledby="titulo-cadastro">
+            <h2 id="titulo-cadastro">Cadastrar aluno</h2>
+            
+            <!-- FORMULÁRIO COM ID UNICO -->
+            <form id="cadastro">
+                <label for="nome">Nome</label>
+                <input id="nome" name="nome" placeholder="Nome Completo" maxlength="100" required>
+
+                <label for="email">E-mail</label>
+                <input type="email" name="email" id="email" placeholder="aluno@exemplo.com" maxlength="100" required>
+
+                <label for="telefone">Telefone</label>
+                <input type="tel" name="telefone" id="telefone" placeholder="opcional" maxlength="20">
+
+                <button type="submit">Cadastrar pela API</button>
+            </form>
+
+            <!-- ID MUDADO PARA cadastro-aviso CONFORME O APP.JS -->
+            <p id="cadastro-aviso" class="mensagem" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="painel" aria-labelledby="titulo-consulta">
+            <h2 class="titulo-consulta">Consulta alunos</h2>
+            <button id="buscar" type="button">Buscar Alunos</button>
+            <ul id="lista"></ul>
+            <p id="aviso" role="status"></p>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js')}}" defer></script>
+  </body>
+</html>
